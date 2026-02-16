@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.info-bar {
+    display: inline-flex;
+    gap: 30px;
+    background: #f10303;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.numbers-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.box {
+    width: 60px;
+    height: 60px;
+    background: #4c62ef;
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    border: 3px solid transparent;
+    transition: all 0.4s ease;
+}
+
+.active {
+    border-color: #19b9d2;
+}
+
+.compare {
+    background: #fffb01;
+}
+
+.sorted {
+    background: #68ed6d;
+    color: #1b5e20;
+}
+
+.temp-table {
+    width: 80px;
+    height: 80px;
+    border: 3px dashed #ef5350;
+    margin: 10px auto 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: #ffebee;
+    border-radius: 10px;
+}
+
+.controls button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #000000;
+    color: white;
+}
+
+.controls button:hover {
+    background: #0d47a1;
+}
+.btn-pro {
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    font-weight: bold;
+}
+
+.btn-pro:hover {
+    background: linear-gradient(135deg, #6d28d9, #4338ca);
+}
+

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Burbuja PRO - Visualización Premium</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:25px;
+    font-size:28px;
+    letter-spacing:1px;
+}
+
+.info{
+    margin-top:20px;
+    display:inline-flex;
+    gap:40px;
+    background:#111827;
+    padding:12px 30px;
+    border-radius:30px;
+    font-size:18px;
+}
+
+.chart{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    height:380px;
+    gap:10px;
+    margin-top:50px;
+}
+
+.bar{
+    width:45px;
+    background:linear-gradient(to top,#06b6d4,#3b82f6);
+    border-radius:8px 8px 0 0;
+    transition:all 0.4s ease;
+    box-shadow:0 0 15px rgba(59,130,246,0.5);
+    position:relative;
+}
+
+.bar span{
+    position:absolute;
+    bottom:-25px;
+    width:100%;
+    font-size:14px;
+}
+
+.active{
+    background:linear-gradient(to top,#f43f5e,#ef4444);
+    box-shadow:0 0 25px #ef4444;
+}
+
+.compare{
+    background:linear-gradient(to top,#f59e0b,#f97316);
+}
+
+.sorted{
+    background:linear-gradient(to top,#10b981,#22c55e);
+}
+
+.temp-box{
+    margin:40px auto 20px;
+    width:100px;
+    height:100px;
+    border:3px dashed #f87171;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    background:#1f2937;
+}
+
+.controls button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#6366f1;
+    color:white;
+    transition:0.3s;
+}
+
+.controls button:hover{
+    background:#4f46e5;
+}
+
+.back{
+    margin-top:30px;
+}
+
+.back button{
+    background:#374151;
+}
+
+.back button:hover{
+    background:#1f2937;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Algoritmo Burbuja - Versión Profesional</h1>
+
+<div class="info">
+    <span>Pasadas: <strong id="pasadas">0</strong></span>
+    <span>Comparaciones: <strong id="comparaciones">0</strong></span>
+</div>
+
+<div id="chart" class="chart"></div>
+
+<h3>Mesa Temporal</h3>
+<div id="temp" class="temp-box"></div>
+
+<div class="controls">
+    <button onclick="generar()">Generar Números</button>
+    <button onclick="burbuja()">Ejecutar Algoritmo</button>
+</div>
+
+<div class="back">
+    <button onclick="window.location.href='prueba.html'">
+        ⬅ Volver al Taller Sencillo
+    </button>
+</div>
+
+<script>
+
+let arr=[];
+let pasadas=0;
+let comparaciones=0;
+
+function generar(){
+    arr=[];
+    pasadas=0;
+    comparaciones=0;
+
+    for(let i=0;i<12;i++){
+        arr.push(Math.floor(Math.random()*100)+10);
+    }
+
+    render();
+    limpiarTemp();
+}
+
+function render(active=-1, compare=-1, sortedFrom=arr.length){
+    const chart=document.getElementById("chart");
+    chart.innerHTML="";
+
+    arr.forEach((valor,index)=>{
+        const bar=document.createElement("div");
+        bar.classList.add("bar");
+        bar.style.height=valor*3+"px";
+
+        const label=document.createElement("span");
+        label.textContent=valor;
+        bar.appendChild(label);
+
+        if(index===active) bar.classList.add("active");
+        if(index===compare) bar.classList.add("compare");
+        if(index>=sortedFrom) bar.classList.add("sorted");
+
+        chart.appendChild(bar);
+    });
+
+    document.getElementById("pasadas").textContent=pasadas;
+    document.getElementById("comparaciones").textContent=comparaciones;
+}
+
+async function burbuja(){
+    let n=arr.length;
+    let cambio;
+
+    for(let i=0;i<n-1;i++){
+        pasadas++;
+        cambio=false;
+
+        for(let j=0;j<n-i-1;j++){
+            comparaciones++;
+            render(j,j+1,n-i);
+            await pausa();
+
+            if(arr[j]>arr[j+1]){
+                mostrarTemp(arr[j]);
+
+                let temp=arr[j];
+                arr[j]=arr[j+1];
+                arr[j+1]=temp;
+
+                cambio=true;
+                render(j,j+1,n-i);
+                await pausa();
+            }
+        }
+
+        if(!cambio) break;
+    }
+
+    render(-1,-1,0);
+    limpiarTemp();
+}
+
+function mostrarTemp(valor){
+    document.getElementById("temp").textContent=valor;
+}
+
+function limpiarTemp(){
+    document.getElementById("temp").textContent="";
+}
+
+function pausa(){
+    return new Promise(resolve=>setTimeout(resolve,500));
+}
+
+</script>
+
+</body>
+</html>
